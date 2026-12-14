@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Criativos &amp; Produtos · Locley</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Identidade clara, premium — fundo branco, verde sofisticado nos detalhes, Fraunces + Inter. Design comprometido com tema claro. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg-alt:#f6f8f4; --surface:#ffffff; --ink:#1b2620; --muted:#64706a;
+  --line:#e6eae1; --line-2:#eef1ea; --pine:#1f5b3c; --pine-ink:#184a30; --sage:#8aae96; --sage-soft:#eef4ec;
+  --good:#1f7a4d; --warn:#9a6a16; --warn-bg:#f8efd9; --crit:#a8392a; --crit-bg:#f8e7e2;
+  --shadow:0 1px 2px rgba(27,42,34,.04),0 10px 30px rgba(27,42,34,.05);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:560;text-wrap:balance;line-height:1.1;margin:0;color:var(--pine-ink)}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);letter-spacing:-.012em;margin-bottom:.1em}
+h3{font-size:1.12rem;font-weight:600;color:var(--ink)}
+p{margin:.5em 0}
+a{color:var(--pine);text-underline-offset:2px}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pine)}
+.lede{color:var(--muted);font-size:1.03rem;max-width:64ch}
+.num{font-variant-numeric:tabular-nums}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
+.sticky b{font-family:var(--serif);font-weight:600;color:var(--pine-ink)}
+.tag{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+section{padding-block:40px;border-top:1px solid var(--line)}
+section.alt{background:var(--bg-alt);border-top:1px solid var(--line)}
+.hero{padding-block:54px 34px}
+.hero h1{font-size:clamp(2.6rem,6.8vw,4.6rem);letter-spacing:-.022em;margin:.14em 0 .2em}
+.hero .sub{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:18px}
+.hero .sub b{color:var(--ink)}
+.findings{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:15px;counter-reset:f}
+.findings li{counter-increment:f;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 50px;position:relative;box-shadow:var(--shadow);font-size:.93rem}
+.findings li::before{content:counter(f);position:absolute;left:16px;top:17px;width:24px;height:24px;border-radius:50%;background:var(--sage-soft);color:var(--pine-ink);font-size:.78rem;font-weight:700;display:grid;place-items:center;font-family:var(--serif);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.subhead{display:flex;align-items:baseline;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.subhead h3{font-family:var(--serif);font-size:1.3rem;color:var(--pine-ink)}
+.subhead .cap{font-size:.8rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card h3{font-size:1.04rem;line-height:1.2}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.c-active{background:var(--sage-soft);color:var(--good)}
+.c-paused{background:var(--warn-bg);color:var(--warn)}
+.c-crit{background:var(--crit-bg);color:var(--crit)}
+.c-new{background:#e7eef8;color:#2b5aa0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:11px 8px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line-2);padding-top:12px}
+.metrics div{min-width:0}
+.metrics .m{font-size:.64rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.metrics .x{font-size:1.02rem;font-weight:600;font-family:var(--serif);color:var(--ink)}
+.why{font-size:.88rem;color:var(--muted)}
+.why b{color:var(--ink)}
+.cardfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;font-size:.82rem}
+.cardfoot a{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;text-decoration:none;color:var(--pine);background:var(--bg-alt)}
+.cardfoot .lowconf{color:var(--muted);font-size:.76rem;align-self:center}
+.pos{color:var(--good)}.neg{color:var(--crit)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:180px}
+thead th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:var(--bg-alt)}
+tbody tr:last-child td{border-bottom:0}
+.cls{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.02em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q .item{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:0 12px 12px 0;padding:14px 16px;box-shadow:var(--shadow)}
+.q .item p{margin:.2em 0;font-size:.9rem}
+.q .item .ask{font-weight:650;color:var(--pine-ink)}
+.brief{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.brief .b{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.brief .b .p{font-size:.68rem;font-weight:700;color:var(--pine);letter-spacing:.06em;text-transform:uppercase}
+.brief .b h3{margin:.3em 0 .1em}
+.muted{color:var(--muted)}
+.flag{background:var(--sage-soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.86rem;margin-top:16px}
+@media (max-width:720px){.cols,.q{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<div class="sticky"><div class="wrap"><b><span>Locley</span> — Criativos & Produtos</b><span class="tag"><span>07/12</span> – <span>13/12/2026</span></span></div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Para o time de conteúdo · Meta Ads + GA4 · Edição semanal</div>
+  <h1>Criativos & Produtos</h1>
+  <p class="lede"><span>Quais peças estão vendendo, por que merecem ser reproduzidas e o que vale gravar. Compras e receita dos anúncios são as atribuídas pela Meta; unidades e receita de item vêm do Google Analytics. São contagens diferentes, de fontes diferentes, e não se somam. O Google Analytics não informa a categoria dos produtos, por isso a leitura é peça a peça.</span></p>
+  <div class="sub">
+    <span>Conta <b><span>CA - Locler Plus Size</span></b></span><span>Janela <b><span>07/12</span>–<span>13/12/2026</span></b> (seg–dom)</span>
+    <span>Fontes <b>Meta Ads · GA4</b></span>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">O essencial</div>
+  <h2>Principais descobertas</h2>
+  <p class="lede" style="margin-bottom:22px">Quatro leituras que orientam a produção de conteúdo desta semana.</p>
+  <ol class="findings" style="grid-template-columns:repeat(auto-fit,minmax(max(246px,clamp(calc(25% - 11.25px),calc((1029px - 100%) * 999),calc(50% - 7.5px))),1fr))">
+      <li><b>Três vídeos com a influenciadora Lorena, gravados na loja do shopping, estrearam entre os melhores criativos.</b> São <span>8</span>, <span>7</span> e <span>5</span> compras atribuídas pela Meta, com ROAS entre <span>7,6</span> e <span>12,7</span>; nenhum deles tinha compra atribuída na semana anterior.</li>
+      <li><b>O vídeo de lançamento da Cortininha Simone com Vestido Cereja teve o maior investimento entre os anúncios desta edição e perdeu eficiência:</b> passou de <span>18</span> para <span>13</span> compras atribuídas, com ROAS de <span>6,2</span> para <span>4,8</span> e CPA de <span>R$33</span> para <span>R$45</span>. Os dados não indicam a causa.</li>
+      <li><b>No Google Analytics, o <span>SHORT  PLUS SIZE GODÊ ALINE PRETO</span> liderou</b> com <span>R$1.944</span> em receita de item, <span>27</span> unidades e <span>153</span> carrinhos, com <span>6,3%</span> de compras por visualização.</li>
+      <li><b>A <span>CORTININHA PLUS SIZE  SIMONE CEREJA BRANCO</span> teve muita visualização e nenhuma unidade registrada:</b> <span>598</span> visualizações, <span>4</span> carrinhos e <span>0,0%</span> de compras por visualização no Google Analytics. As três peças nessa condição são cortininhas. Fato: a procura existe e a compra não se registrou. Hipótese a testar: página e conteúdo da peça, antes de mais mídia.</li>
+  </ol>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">O que reproduzir</div>
+  <h2>Melhores criativos dos últimos 7 dias</h2>
+  <p class="lede">Os anúncios que mais venderam na janela, identificados por ID real, com as métricas individuais que explicam por que merecem atenção. ROAS e CPA de combinação campanha×anúncio; eficiência exige amostra, por isso o volume de compras aparece em cada card.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><div class="top"><h3><span>Cortininha Simone + Vestido Cereja — modelo andando com o look</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Vídeo de lançamento com a modelo andando com o look. <b>Maior investimento e maior receita atribuída entre os anúncios desta edição</b>, empatado no maior volume de compras atribuídas com o anúncio de catálogo.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$590</span></div></div><div><div class="m">Compras</div><div class="x"><span>13</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>4,8</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$2,9k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$45</span></div></div><div><div class="m">CTR link</div><div class="x"><span>2,09%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,91</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/Dfm4dlRg90D/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+    <div class="card"><div class="top"><h3><span>Catálogo — todos os produtos, público novo</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Anúncio de catálogo para público novo. <b>Empatado no maior volume de compras atribuídas da semana</b>, com CPA menor e ROAS maior que na semana anterior; o anúncio não identifica qual peça foi comprada.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$345</span></div></div><div><div class="m">Compras</div><div class="x"><span>13</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>8,2</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$2,8k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$27</span></div></div><div><div class="m">CTR link</div><div class="x"><span>3,32%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,56</span></div></div></div><div class="cardfoot"><a href="https://fb.me/2lC3UJgCylNZu2c" target="_blank" rel="noopener">Prévia do anúncio</a></div></div>
+    <div class="card"><div class="top"><h3><span>Biquíni Mônica + Vestido Poá — arrume-se comigo (UGC)</span></h3><span class="chip c-active">Ativo</span></div><div class="why">UGC de influenciadora no formato arrume-se comigo. <b>Maior ROAS entre os anúncios com amostra suficiente</b>, com o maior CTR link e o menor CPC link desta edição.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$116</span></div></div><div><div class="m">Compras</div><div class="x"><span>6</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>14,7</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$1,7k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$19</span></div></div><div><div class="m">CTR link</div><div class="x"><span>3,94%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,33</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/De9yK5FgPn8/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+    <div class="card"><div class="top"><h3><span>Calça Aladim + Cortininha Simone — UGC com Lorena na loja do shopping</span></h3><span class="chip c-new">Novo destaque</span></div><div class="why">UGC da influenciadora Lorena gravado na loja do shopping. <b>Maior volume de compras atribuídas entre os novos destaques</b>.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$212</span></div></div><div><div class="m">Compras</div><div class="x"><span>8</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>7,6</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$1,6k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$26</span></div></div><div><div class="m">CTR link</div><div class="x"><span>2,09%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,55</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DgsM9Q5glwb/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+    <div class="card"><div class="top"><h3><span>Biquíni Suzy — Lorena falando na loja do shopping</span></h3><span class="chip c-new">Novo destaque</span></div><div class="why">Vídeo com Lorena falando sobre a peça, gravado na loja do shopping. <b>Menor CPA entre os melhores desta edição</b>, com o maior ROAS entre os novos destaques.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$114</span></div></div><div><div class="m">Compras</div><div class="x"><span>7</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>12,7</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$1,5k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$16</span></div></div><div><div class="m">CTR link</div><div class="x"><span>1,82%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,74</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DgsOZ1ngqoI/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+    <div class="card"><div class="top"><h3><span>Cortininha Simone — UGC com Lorena na loja do shopping</span></h3><span class="chip c-new">Novo destaque</span></div><div class="why">UGC da influenciadora Lorena com a peça, gravado na loja do shopping. Menor investimento entre os melhores desta edição.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$105</span></div></div><div><div class="m">Compras</div><div class="x"><span>5</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>11,2</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$1,2k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$21</span></div></div><div><div class="m">CTR link</div><div class="x"><span>2,11%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,75</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DgsM9IoA-I0/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+  </div>
+
+  <div class="subhead"><h3>Promissores</h3><span class="cap">Sinal positivo inicial — resultado promissor, ainda com poucas compras para confirmar consistência</span></div>
+  <div class="grid">
+    <div class="card"><div class="top"><h3><span>Biquíni Suzy Marrom — apresentação na praia</span></h3><span class="chip c-new">Sinal inicial</span></div><div class="why">Vídeo de lançamento na praia, com a modelo e Lorena apresentando a peça. Investimento pequeno e poucas compras atribuídas: ROAS alto, ainda sem amostra para confirmar.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$19</span></div></div><div><div class="m">Compras</div><div class="x"><span>2</span></div></div><div><div class="m">ROAS</div><div class="x"><span>21,0</span>*</div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DekBhNbAIln/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra baixa</span></div></div>
+    <div class="card"><div class="top"><h3><span>Short Aline Bege — takes sem narração</span></h3><span class="chip c-new">Sinal inicial</span></div><div class="why">Takes da peça com a modelo, sem narração. Investimento pequeno e uma compra atribuída: ROAS alto, ainda sem amostra para confirmar.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$13</span></div></div><div><div class="m">Compras</div><div class="x"><span>1</span></div></div><div><div class="m">ROAS</div><div class="x"><span>20,8</span>*</div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DaTGtXrgbDD/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra baixa</span></div></div>
+    <div class="card"><div class="top"><h3><span>Biquíni Perla — modelo apresentando a peça</span></h3><span class="chip c-new">Sinal inicial</span></div><div class="why">Vídeo com a modelo apresentando o produto. Investimento pequeno e poucas compras atribuídas: ROAS alto, ainda sem amostra para confirmar.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$28</span></div></div><div><div class="m">Compras</div><div class="x"><span>2</span></div></div><div><div class="m">ROAS</div><div class="x"><span>19,5</span>*</div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DfaZSzGAg5g/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra baixa</span></div></div>
+  </div>
+  <div class="flag">🔎 <b>Prévias.</b> "Post IG" abre o post real usado como criativo; "Prévia do anúncio" abre o preview do Meta. O conteúdo do vídeo costuma exigir login do Instagram/Meta.</div>
+</section>
+
+<section>
+  <div class="eyebrow">Duas semanas</div>
+  <h2>Criativos que se destacam por mais tempo</h2>
+  <p class="lede">Comparamos <span>30/11</span>–<span>06/12</span> com <span>07/12</span>–<span>13/12</span>, sempre pelo <b>ID real</b> do anúncio. A regra de ouro é separar <b>eficiência</b> (ROAS/CPA, proporcionais) de <b>investimento</b>: menos compras com menos verba não é perda de força. Amostras pequenas aparecem sinalizadas.</p>
+
+  <div class="subhead"><h3>Consistentes</h3><span class="cap">bons resultados nas duas semanas — referências prioritárias</span></div>
+  <div class="grid">
+    <div class="card"><div class="top"><h3><span>Cortininha Simone + Vestido Cereja — modelo andando com o look</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente nas duas semanas, com menos compras atribuídas, CPA maior e ROAS menor na segunda.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>18</span> → <span>13</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>6,2</span> → <span>4,8</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$33</span> → <span>R$45</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Catálogo — todos os produtos, público novo</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente, com mais compras atribuídas e ROAS maior na segunda semana.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>11</span> → <span>13</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>5,3</span> → <span>8,2</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$32</span> → <span>R$27</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Biquíni Mônica + Vestido Poá — arrume-se comigo (UGC)</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente, com menos compras atribuídas e ROAS maior na segunda semana.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>8</span> → <span>6</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>12,5</span> → <span>14,7</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$23</span> → <span>R$19</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Short Aline — quer um short que veste bem de verdade?</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente nas duas semanas, com quase o mesmo volume de compras atribuídas e ROAS um pouco menor na segunda.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>11</span> → <span>10</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>5,0</span> → <span>4,4</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$26</span> → <span>R$26</span></div></div></div></div>
+  </div>
+
+  <div class="subhead"><h3>Novos destaques da semana</h3><span class="cap">passaram a performar agora — recuperação, mais entrega ou estreia</span></div>
+  <div class="grid">
+    <div class="card"><div class="top"><h3><span>Calça Aladim + Cortininha Simone — UGC com Lorena na loja do shopping</span></h3><span class="chip c-new">Novo destaque</span></div><div class="why">Novo destaque: não tinha compra atribuída na semana anterior.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>0</span> → <span>8</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>—</span> → <span>7,6</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>—</span> → <span>R$26</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Biquíni Suzy — Lorena falando na loja do shopping</span></h3><span class="chip c-new">Novo destaque</span></div><div class="why">Novo destaque: não tinha compra atribuída na semana anterior.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>0</span> → <span>7</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>—</span> → <span>12,7</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>—</span> → <span>R$16</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Cortininha Simone — UGC com Lorena na loja do shopping</span></h3><span class="chip c-new">Novo destaque</span></div><div class="why">Novo destaque: não tinha compra atribuída na semana anterior.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>0</span> → <span>5</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>—</span> → <span>11,2</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>—</span> → <span>R$21</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Cortininha Perla Azul — takes em ambiente externo</span></h3><span class="chip c-new">Recuperou</span></div><div class="why">Recuperou: mais compras atribuídas, CPA bem menor e ROAS maior na segunda semana.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>2</span> → <span>5</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>2,8</span> → <span>7,9</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$86</span> → <span>R$26</span></div></div></div></div>
+  </div>
+
+  <div class="subhead"><h3>Em observação e saídas do topo</h3><span class="cap">mudanças de entrega ou de eficiência — mencionadas para explicar o ranking</span></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Criativo</th><th>Produto</th><th>S1 compras</th><th>S1 ROAS</th><th>S2 compras</th><th>S2 ROAS</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td><span>Cortininha Simone + Vestido Cereja — modelo andando com o look</span></td><td style="text-align:left;white-space:normal"><span>Cortininha Simone e Vestido Cereja</span></td><td><span>18</span></td><td><span>6,2</span></td><td><span>13</span></td><td><span>4,8</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Catálogo — todos os produtos, público novo</span></td><td style="text-align:left;white-space:normal"><span>O anúncio de catálogo não identifica a peça</span></td><td><span>11</span></td><td><span>5,3</span></td><td><span>13</span></td><td><span>8,2</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Biquíni Mônica + Vestido Poá — arrume-se comigo (UGC)</span></td><td style="text-align:left;white-space:normal"><span>Biquíni Mônica e Vestido Poá</span></td><td><span>8</span></td><td><span>12,5</span></td><td><span>6</span></td><td><span>14,7</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Calça Aladim + Cortininha Simone — UGC com Lorena na loja do shopping</span></td><td style="text-align:left;white-space:normal"><span>Calça Aladim e Cortininha Simone</span></td><td><span>0</span></td><td><span>—</span></td><td><span>8</span></td><td><span>7,6</span></td><td style="text-align:left;white-space:normal"><span>Novo destaque</span></td></tr>
+      <tr><td><span>Biquíni Suzy — Lorena falando na loja do shopping</span></td><td style="text-align:left;white-space:normal"><span>Biquíni Suzy</span></td><td><span>0</span></td><td><span>—</span></td><td><span>7</span></td><td><span>12,7</span></td><td style="text-align:left;white-space:normal"><span>Novo destaque</span></td></tr>
+      <tr><td><span>Cortininha Simone — UGC com Lorena na loja do shopping</span></td><td style="text-align:left;white-space:normal"><span>Cortininha Simone</span></td><td><span>0</span></td><td><span>—</span></td><td><span>5</span></td><td><span>11,2</span></td><td style="text-align:left;white-space:normal"><span>Novo destaque</span></td></tr>
+      <tr><td><span>Short Aline — cores e caimento com Lorena</span></td><td style="text-align:left;white-space:normal"><span>Short Plus Size Aline</span></td><td><span>6</span></td><td><span>1,8</span></td><td><span>9</span></td><td><span>3,9</span></td><td style="text-align:left;white-space:normal"><span>Em observação</span></td></tr>
+      <tr><td><span>Short Aline — quer um short que veste bem de verdade?</span></td><td style="text-align:left;white-space:normal"><span>Short Plus Size Aline</span></td><td><span>11</span></td><td><span>5,0</span></td><td><span>10</span></td><td><span>4,4</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Cortininha Perla Azul — takes em ambiente externo</span></td><td style="text-align:left;white-space:normal"><span>Cortininha Perla Azul</span></td><td><span>2</span></td><td><span>2,8</span></td><td><span>5</span></td><td><span>7,9</span></td><td style="text-align:left;white-space:normal"><span>Recuperou</span></td></tr>
+      <tr><td><span>Maiô Suzy Marrom — só takes em ambiente externo</span></td><td style="text-align:left;white-space:normal"><span>Maiô Suzy Marrom</span></td><td><span>3</span></td><td><span>3,5</span></td><td><span>3</span></td><td><span>11,0</span></td><td style="text-align:left;white-space:normal"><span>Em observação</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="why" style="margin-top:12px"><span>Comparação pelo ID real de cada anúncio. <b>Perdeu eficiência</b> quer dizer ROAS proporcional menor; os dados não indicam a causa.</span></p>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">Vitrine</div>
+  <h2>Produtos que mais venderam</h2>
+  <p class="lede">Métricas de item do GA4 na janela (visualizações, carrinhos, unidades, receita). Não usamos "sessões por produto": o agrupamento repete contagens entre variantes — lacuna declarada.</p>
+  <div style="margin-top:16px">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Produto</th><th>Receita</th><th>Unid.</th><th>Views</th><th>ATC</th><th>Compras por visualização</th></tr></thead>
+    <tbody>
+      <tr><td><span>SHORT  PLUS SIZE GODÊ ALINE PRETO</span></td><td><span>R$1.944</span></td><td><span>27</span></td><td><span>426</span></td><td><span>153</span></td><td><span>6,3%</span></td></tr>
+      <tr><td><span>BIQUINI PLUS SIZE MÔNICA  POA  AMARELO</span></td><td><span>R$912</span></td><td><span>6</span></td><td><span>294</span></td><td><span>37</span></td><td><span>2,0%</span></td></tr>
+      <tr><td><span>CORTININHA PLUS SIZE  SIMONE PRETO</span></td><td><span>R$822</span></td><td><span>6</span></td><td><span>335</span></td><td><span>42</span></td><td><span>1,8%</span></td></tr>
+      <tr><td><span>CALÇA PLUS SIZE ALADIM PRETA</span></td><td><span>R$748</span></td><td><span>5</span></td><td><span>155</span></td><td><span>45</span></td><td><span>3,2%</span></td></tr>
+      <tr><td><span>MAIÔ PLUS SIZE  SUZY MARROM</span></td><td><span>R$648</span></td><td><span>4</span></td><td><span>230</span></td><td><span>26</span></td><td><span>1,7%</span></td></tr>
+      <tr><td><span>BIQUINI PLUS SIZE SUZY MARROM</span></td><td><span>R$614</span></td><td><span>4</span></td><td><span>152</span></td><td><span>30</span></td><td><span>2,6%</span></td></tr>
+      <tr><td><span>BIQUINI PLUS SIZE  IRIS MARROM</span></td><td><span>R$612</span></td><td><span>4</span></td><td><span>90</span></td><td><span>11</span></td><td><span>4,4%</span></td></tr>
+      <tr><td><span>BIQUINI PLUS SIZE VALENTINA PRETO</span></td><td><span>R$608</span></td><td><span>4</span></td><td><span>117</span></td><td><span>12</span></td><td><span>3,4%</span></td></tr>
+      <tr><td><span>BIQUINI PLUS SIZE MÔNICA  CEREJA BRANCO</span></td><td><span>R$608</span></td><td><span>4</span></td><td><span>352</span></td><td><span>27</span></td><td><span>1,1%</span></td></tr>
+      <tr><td><span>CORTININHA PLUS SIZE  SIMONE POA  AMARELO</span></td><td><span>R$548</span></td><td><span>4</span></td><td><span>267</span></td><td><span>16</span></td><td><span>1,5%</span></td></tr>
+    </tbody>
+  </table></div>
+  </div>
+  <div class="subhead"><h3>Oportunidades nos produtos</h3><span class="cap">muito interesse × pouca exposição</span></div>
+  <div class="cols">
+    <div style="min-width:0">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Muito interesse, pouca compra</th><th>Views</th><th>Compras por visualização</th><th>Unid.</th></tr></thead>
+    <tbody>
+      <tr><td><span>CORTININHA PLUS SIZE  SIMONE CEREJA BRANCO</span></td><td><span>598</span></td><td><span>0,0%</span></td><td><span>0</span></td></tr>
+      <tr><td><span>CORTININHA PLUS SIZE PERLA AZUL BB</span></td><td><span>372</span></td><td><span>0,0%</span></td><td><span>0</span></td></tr>
+      <tr><td><span>CORTININHA PLUS SIZE  SIMONE POA  AZUL BB</span></td><td><span>303</span></td><td><span>0,0%</span></td><td><span>0</span></td></tr>
+    </tbody>
+  </table></div>
+      <p class="why"><span>Peça com <span>232</span> visualizações ou mais e compras por visualização abaixo da loja (<span>1,30%</span>) além do que o acaso explica: vale olhar a página e o conteúdo antes de mais mídia.</span></p>
+    </div>
+    <div style="min-width:0">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Pouca exposição, boa resposta</th><th>Views</th><th>Compras por visualização</th><th>Unid.</th></tr></thead>
+    <tbody>
+
+    </tbody>
+  </table></div>
+      <p class="why"><span>Nenhuma peça entrou aqui nesta semana. O critério pede menos de <span>232</span> visualizações com compras por visualização acima da loja (<span>1,30%</span>) além do que o acaso explica, e nenhuma peça pouco exposta ficou nessa condição. Sem dado que sustente, não forçamos item.</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A conexão</div>
+  <h2>Cruzamento entre criativos e produtos</h2>
+  <div class="q" style="margin-top:16px">
+    <div class="item"><p class="ask">Anunciamos o que mais vende?</p><p><span>Em boa parte, sim. O <span>SHORT  PLUS SIZE GODÊ ALINE PRETO</span>, primeiro em receita de item no Google Analytics, tem dois vídeos roteirizados ativos. A <span>CORTININHA PLUS SIZE  SIMONE PRETO</span> e a <span>CALÇA PLUS SIZE ALADIM PRETA</span> aparecem nos vídeos gravados com a influenciadora Lorena, e o <span>BIQUINI PLUS SIZE SUZY MARROM</span> tem vídeo próprio. Ficam de fora o <span>BIQUINI PLUS SIZE  IRIS MARROM</span> e o <span>BIQUINI PLUS SIZE VALENTINA PRETO</span>: registram unidades no Google Analytics e nenhum anúncio desta edição identifica a peça. O anúncio de catálogo também concentra compras atribuídas sem identificar a peça.</span></p></div>
+    <div class="item"><p class="ask">O que vende no site e recebe pouca mídia?</p><p><span>O <span>BIQUINI PLUS SIZE  IRIS MARROM</span> registrou <span>4</span> unidades com <span>90</span> visualizações e <span>4,4%</span> de compras por visualização; o <span>BIQUINI PLUS SIZE VALENTINA PRETO</span> registrou <span>4</span> unidades com <span>117</span> visualizações e <span>3,4%</span>. Nenhum dos dois teve criativo próprio na semana. Fato: as duas peças registram unidades com pouca vitrine. Hipótese a testar: conteúdo próprio antes de ampliar — nenhuma peça pouco exposta passou no critério de resposta acima da média além do que o acaso explica.</span></p></div>
+    <div class="item"><p class="ask">Que formato dá para transferir?</p><p><span>Vídeos de lançamento com a modelo andando com o look e vídeos roteirizados sobre o caimento do short se mantiveram nas duas semanas: <span>Cortininha Simone + Vestido Cereja — modelo andando com o look</span> e <span>Short Aline — quer um short que veste bem de verdade?</span>. O UGC de influenciadora no formato arrume-se comigo registrou o maior ROAS entre os anúncios com amostra suficiente (<span>14,7</span>). A novidade da semana são os três vídeos gravados com Lorena na loja do shopping, que estrearam entre os melhores.</span></p></div>
+    <div class="item"><p class="ask">Onde ampliar o repertório?</p><p><span>A Cortininha Simone aparece em mais de uma cor no Google Analytics: <span>CORTININHA PLUS SIZE  SIMONE PRETO</span> e <span>CORTININHA PLUS SIZE  SIMONE POA  AMARELO</span> registram unidades, enquanto <span>CORTININHA PLUS SIZE  SIMONE CEREJA BRANCO</span> e <span>CORTININHA PLUS SIZE  SIMONE POA  AZUL BB</span> acumulam visualizações sem unidade registrada. O Biquíni Mônica também tem duas cores com unidades (<span>BIQUINI PLUS SIZE MÔNICA  POA  AMARELO</span> e <span>BIQUINI PLUS SIZE MÔNICA  CEREJA BRANCO</span>). Novas cores das peças que já respondem são o caminho de repertório; as cortininhas com muita visualização e nenhuma unidade pedem conteúdo antes de mais mídia.</span></p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">O que priorizar</div>
+  <h2>Direcionamento de novos criativos</h2>
+  <p class="lede">O que vale a pena gravar e por quê, com base nos dados desta semana. Como produzir e apresentar cada peça é decisão do time da <span>Locley</span>. <span>Priorizamos referências que se mantiveram por duas semanas.</span></p>
+  <div class="brief" style="margin-top:18px">
+    <div class="b"><div class="p">Prioridade alta</div><h3><span>SHORT  PLUS SIZE GODÊ ALINE PRETO</span></h3><p class="why"><b>Por quê:</b> primeiro do Google Analytics em receita de item (<span>R$1.944</span>) e em unidades (<span>27</span>), com <span>153</span> carrinhos e <span>6,3%</span> de compras por visualização, acima da loja (<span>1,30%</span>) além do que o acaso explica, e criativo consistente nas duas semanas.</p><p class="why"><b>Oportunidade:</b> ampliar cores e variações da peça mantendo o formato roteirizado sobre caimento.</p><p class="why"><b>Referência:</b> o vídeo roteirizado do Short Aline sobre o caimento.</p></div>
+    <div class="b"><div class="p">Responde sem criativo próprio</div><h3><span>BIQUINI PLUS SIZE  IRIS MARROM</span></h3><p class="why"><b>Por quê:</b> <span>4</span> unidades e <span>R$612</span> de receita de item no Google Analytics com apenas <span>90</span> visualizações (<span>4,4%</span> de compras por visualização), e nenhum anúncio desta edição identifica a peça.</p><p class="why"><b>Oportunidade:</b> a peça responde sem mídia dedicada; é hipótese para testar com conteúdo próprio antes de ampliar.</p><p class="why"><b>Referência:</b> o UGC de influenciadora do Biquíni Mônica, no formato arrume-se comigo.</p></div>
+    <div class="b"><div class="p">Demanda a destravar</div><h3><span>CORTININHA PLUS SIZE  SIMONE CEREJA BRANCO</span></h3><p class="why"><b>Por quê:</b> <span>598</span> visualizações, <span>4</span> carrinhos e <span>0,0%</span> de compras por visualização, abaixo da loja (<span>1,30%</span>) além do que o acaso explica.</p><p class="why"><b>Oportunidade:</b> existe procura; conteúdo que mostre caimento e detalhes pode ajudar a decidir a compra.</p><p class="why"><b>Referência:</b> o UGC da Cortininha Simone com Lorena, gravado na loja do shopping.</p></div>
+  </div>
+</section>
+
+<div style="padding-block:40px 24px;border-top:1px solid var(--line);text-align:center">
+  <div class="eyebrow" style="color:var(--sage)"><span>Locley</span> · Criativos &amp; Produtos</div>
+  <p class="muted" style="font-size:.84rem;margin-top:6px">Edição semanal · <span>07/12</span>–<span>13/12/2026</span></p>
+</div>
+
+</div>
+
+</body>
+</html>
